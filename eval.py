@@ -1,15 +1,31 @@
 import os
 import re
 import time
+import random
 import pickle
 import numpy as np
 import pandas as pd
+import torch
 import faiss
 import ir_measures
 from ir_measures import nDCG, MAP, MRR, P
 from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
 from Sastrawi.StopWordRemover.StopWordRemoverFactory import StopWordRemoverFactory
 from sentence_transformers import SentenceTransformer
+
+SEED = 42
+
+def set_seed(seed: int = SEED):
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+set_seed(SEED)
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
