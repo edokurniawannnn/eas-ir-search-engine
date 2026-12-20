@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+~$*.xlsx
+~$*.csv
+.env
+.vscode/
+.DS_Store
+Thumbs.db
